@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FruitHaven – Fresh Fruits Delivered Daily</title>
+  <meta name="description" content="FruitHaven offers the freshest, farm-picked fruits delivered to your door. Explore seasonal specials, exotic varieties, and everyday favourites." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <a href="#" class="logo">🍊 FruitHaven</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#products" class="btn-nav">Order Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header class="hero" id="home">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🌿 100% Organic &amp; Farm Fresh</span>
+      <h1>Nature's Finest<br /><span class="gradient-text">Fruits</span>, Delivered.</h1>
+      <p>Hand-picked seasonal fruits from trusted local farms, at your doorstep within hours. Fresh, vibrant, and full of flavour — every single time.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-primary">Explore Our Fruits</a>
+        <a href="#about" class="btn-ghost">Learn More →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Fresh Varieties</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">2K+</span><span class="stat-label">Happy Customers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Organic Certified</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="fruit-orbit">
+        <div class="orbit-ring"></div>
+        <div class="center-fruit">🍊</div>
+        <div class="orbit-fruit of1">🍓</div>
+        <div class="orbit-fruit of2">🍇</div>
+        <div class="orbit-fruit of3">🍋</div>
+        <div class="orbit-fruit of4">🍍</div>
+        <div class="orbit-fruit of5">🥝</div>
+        <div class="orbit-fruit of6">🍒</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── TICKER ── -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🍓 Fresh Strawberries</span><span>🥭 Alphonso Mangoes</span><span>🫐 Wild Blueberries</span>
+      <span>🍉 Whole Watermelons</span><span>🍍 Golden Pineapples</span><span>🍒 Bing Cherries</span>
+      <span>🥑 Hass Avocados</span><span>🍑 Peach Season</span><span>🍊 Navel Oranges</span>
+      <span>🍓 Fresh Strawberries</span><span>🥭 Alphonso Mangoes</span><span>🫐 Wild Blueberries</span>
+      <span>🍉 Whole Watermelons</span><span>🍍 Golden Pineapples</span><span>🍒 Bing Cherries</span>
+      <span>🥑 Hass Avocados</span><span>🍑 Peach Season</span><span>🍊 Navel Oranges</span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why FruitHaven?</span>
+        <h2>From Farm Gate to Your Plate</h2>
+        <p>We work directly with local farms to cut out the middleman, ensuring you always get the freshest produce at the best prices.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#ff9a9e,#fad0c4);">🌱</div>
+          <h3>Farm Direct</h3>
+          <p>Sourced directly from certified organic farms within 100 miles of your city.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#a1c4fd,#c2e9fb);">⚡</div>
+          <h3>Same-Day Delivery</h3>
+          <p>Order before noon and receive your fruits the same afternoon, guaranteed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#d4fc79,#96e6a1);">✅</div>
+          <h3>Quality Checked</h3>
+          <p>Every batch is inspected by our freshness team before it leaves the farm.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#ffecd2,#fcb69f);">♻️</div>
+          <h3>Eco Packaging</h3>
+          <p>All orders are packed in 100% compostable, plastic-free packaging.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ── -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Selection</span>
+        <h2>Today's Fresh Picks</h2>
+        <p>Seasonal favourites and exotic varieties — all at their peak ripeness.</p>
+      </div>
+      <div class="products-grid">
+        {% for fruit in fruits %}
+        <article class="product-card" style="--accent: {{ fruit.color }};">
+          <div class="product-glow"></div>
+          <span class="product-tag">{{ fruit.tag }}</span>
+          <div class="product-emoji">{{ fruit.emoji }}</div>
+          <h3>{{ fruit.name }}</h3>
+          <p>{{ fruit.desc }}</p>
+          <div class="product-footer">
+            <span class="product-price">{{ fruit.price }}</span>
+            <button class="btn-add">Add to Cart +</button>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BANNER ── -->
+  <section class="promo-banner">
+    <div class="promo-content">
+      <span class="promo-emoji">🎁</span>
+      <div>
+        <h2>Free Delivery on Your First Order!</h2>
+        <p>Use code <strong>FRUITHAVEN</strong> at checkout. Limited time offer.</p>
+      </div>
+      <a href="#products" class="btn-primary">Claim Offer</a>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Customer Love</span>
+        <h2>What Our Customers Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        {% for t in testimonials %}
+        <div class="testimonial-card">
+          <div class="stars">{% for _ in range(t.stars) %}⭐{% endfor %}</div>
+          <p class="testimonial-text">"{{ t.text }}"</p>
+          <div class="testimonial-author">
+            <div class="avatar">{{ t.avatar }}</div>
+            <span>{{ t.name }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ── -->
+  <section class="newsletter" id="contact">
+    <div class="container">
+      <div class="newsletter-box">
+        <span class="nl-emoji">📬</span>
+        <h2>Get Weekly Fresh Picks</h2>
+        <p>Subscribe for exclusive deals, seasonal guides, and recipe ideas.</p>
+        <form class="nl-form" onsubmit="handleSubscribe(event)">
+          <input type="email" id="email-input" placeholder="Enter your email…" required />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+        <p class="nl-note" id="nl-success" style="display:none;">🎉 You're on the list! Check your inbox.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">🍊 FruitHaven</a>
+        <p>Bringing nature's sweetness to your table, one delivery at a time.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Our Fruits</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 123 Orchard Lane, Garden City</li>
+          <li>📞 +1 (555) 012-3456</li>
+          <li>✉️ hello@fruithaven.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FruitHaven. All rights reserved. Made with 🍓 and love.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Newsletter
+    function handleSubscribe(e) {
+      e.preventDefault();
+      document.getElementById('email-input').value = '';
+      document.getElementById('nl-success').style.display = 'block';
+    }
+
+    // Navbar shrink on scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.feature-card, .product-card, .testimonial-card').forEach(el => {
+      el.classList.add('fade-up');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
